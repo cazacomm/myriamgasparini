@@ -8,7 +8,7 @@
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 
   // Barre RDV mobile : visible après le hero, masquée sur la section contact
-  const bar = $('#mobile-cta'), hero = $('.hero'), contact = $('#contact');
+  const bar = $('#float-cta'), hero = $('.hero .btn-primary'), contact = $('#contact');
   if (bar && hero && 'IntersectionObserver' in window) {
     const seen = new Set(['hero']);
     const update = () => bar.classList.toggle('show', seen.size === 0);
@@ -49,7 +49,7 @@
   if (track) {
     const cards = $$('.review', track);
     const step = () => (cards[0]?.getBoundingClientRect().width || 300) + 16;
-    $$('.slider-nav button').forEach(btn => btn.addEventListener('click', () =>
+    $$('.slider-ctrl button').forEach(btn => btn.addEventListener('click', () =>
       track.scrollBy({ left: step() * Number(btn.dataset.dir), behavior: 'smooth' })));
     if (dots) {
       cards.forEach(() => dots.appendChild(document.createElement('span')));
