@@ -264,3 +264,38 @@ section { scroll-margin-top: 68px; }
 .legal h1 { font-size: clamp(2rem, 7vw, 2.8rem); margin: 56px 0 32px; text-align: center; }
 .legal h2 { font-size: 1.35rem; margin: 2rem 0 .7rem; }
 .legal p { color: var(--muted); font-size: 1rem; }
+
+/* ==========================================================
+   V3 : citation sur photo, 2 lieux, villes, photo contact
+   ========================================================== */
+.quote-photo { position: relative; overflow: hidden; color: #fff; padding: clamp(120px, 20vw, 220px) 0; }
+.quote-photo picture, .quote-photo picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.quote-photo::after { content: ""; position: absolute; inset: 0; background: rgba(16, 41, 43, .55); }
+.quote-photo .wrap { position: relative; z-index: 1; }
+.quote-photo p { color: #fff; }
+
+.about img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px var(--radius) var(--radius); }
+
+.place figcaption small { display: block; margin-top: .35rem; font: 500 .82rem/1.2 var(--sans); letter-spacing: .04em; opacity: .85; }
+@media (min-width: 760px) {
+  .places-2 { grid-template-columns: repeat(2, 1fr); max-width: 900px; margin: 0 auto; gap: 24px; }
+}
+
+.cities { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.city { position: relative; margin: 0; border-radius: 18px; overflow: hidden; }
+.city img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .6s ease; }
+.city:hover img { transform: scale(1.04); }
+.city figcaption {
+  position: absolute; inset: auto 0 0 0; padding: 50px 12px 16px; text-align: center; color: #fff;
+  background: linear-gradient(transparent, rgba(16, 41, 43, .7)); font: 400 1.3rem/1.2 var(--serif);
+}
+@media (min-width: 760px) { .cities { grid-template-columns: repeat(4, 1fr); gap: 20px; } .city figcaption { font-size: 1.5rem; } }
+
+.contact-photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; margin: 0 auto 32px; border: 3px solid rgba(255,255,255,.18); }
+.places-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; overflow: visible; margin: 0; padding: 0; }
+.places-2 .place { flex: none; border-radius: 18px; }
+@media (max-width: 759px) {
+  .places-2 .place figcaption { font-size: 1.25rem; padding: 50px 10px 16px; }
+  .places-2 .place figcaption small { font-size: .7rem; }
+}
+@media (min-width: 760px) { .places-2 { max-width: 760px; margin: 0 auto; gap: 24px; } }

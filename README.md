@@ -1,6 +1,6 @@
-# Myriam Gasparini — site vitrine (brouillon V1)
+# Myriam Gasparini, site vitrine (brouillon)
 
-Hypnothérapeute intégrative® & coach de santé — Paris 19e · Bagnères-de-Bigorre · visio.
+Hypnothérapeute intégrative® et coach de santé à Bagnères-de-Bigorre et en ligne.
 Réalisé par Caza Comm. HTML/CSS/JS statique, hébergé sur GitHub Pages.
 
 - `index.html` : la one-page
