@@ -8,7 +8,7 @@
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 
   // Barre RDV mobile : visible après le hero, masquée sur la section contact
-  const bar = $('#float-cta'), hero = $('.hero .btn-primary'), contact = $('#contact');
+  const bar = $('#float-cta'), hero = $('.hero .btn-primary, .page-hero .btn-primary'), contact = $('#contact');
   if (bar && hero && 'IntersectionObserver' in window) {
     const seen = new Set(['hero']);
     const update = () => bar.classList.toggle('show', seen.size === 0);
@@ -16,6 +16,14 @@
       e.isIntersecting ? seen.add(key) : seen.delete(key); update();
     }, { threshold: 0.05 }).observe(el);
     watch(hero, 'hero'); watch(contact, 'contact'); watch($('.site-footer'), 'footer');
+  }
+
+  // Menu mobile : se ferme après un clic sur un lien, en dehors, ou avec Échap
+  const menu = $('.menu');
+  if (menu) {
+    menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false; });
   }
 
   // Apparition douce
