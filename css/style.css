@@ -398,3 +398,6 @@ section { scroll-margin-top: 68px; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 2rem; }
 .chips a { padding: .75em 1.4em; border: 1px solid var(--line); border-radius: 999px; background: var(--white); text-decoration: none; font-size: 1rem; }
 .chips a:hover { border-color: var(--teal); color: var(--teal); }
+
+/* Texte sous la photo du haut */
+.hero-intro { max-width: 32em; margin: clamp(36px, 6vw, 56px) auto 0; font-size: clamp(1.12rem, 2.4vw, 1.3rem); }
