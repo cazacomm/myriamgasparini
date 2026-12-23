@@ -1,0 +1,70 @@
+# Espace blog de Myriam : https://app.pagescms.org
+media:
+  - name: photos
+    label: Photos du blog
+    input: images/blog
+    output: /images/blog
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+
+content:
+  - name: blog
+    label: Mes articles
+    type: collection
+    path: content/blog
+    filename: '{primary}.json'
+    format: json
+    create:
+      label: Écrire un article
+    operations:
+      rename: false
+    view:
+      primary: titre
+      fields: [titre, date, en_ligne]
+      sort: [date, titre]
+      search: [titre, resume]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+        description: "Le titre de l'article, tel qu'il s'affiche sur le site et dans Google."
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: photo
+        label: Photo (facultatif)
+        type: image
+        description: "Une photo horizontale de préférence. Elle est allégée automatiquement."
+        options:
+          media: photos
+      - name: resume
+        label: Résumé
+        type: text
+        description: "Une ou deux phrases qui donnent envie de lire. Elles s'affichent dans la liste des articles et dans Google."
+        options:
+          maxlength: 220
+      - name: texte
+        label: Texte de l'article
+        type: rich-text
+        required: true
+        description: "Utilisez « Titre 2 » (Heading 2) pour les sous-titres."
+        options:
+          format: html
+          switcher: false
+          media: photos
+      - name: en_ligne
+        label: Visible sur le site
+        type: boolean
+        default: true
+        description: "Décochez pour garder l'article en brouillon."
+
+settings:
+  config: false
+  content:
+    merge: true
